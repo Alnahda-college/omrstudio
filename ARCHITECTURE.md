@@ -82,6 +82,11 @@ Documents\OMR Studio\
   Exports\                     default export folder
   Backups\                     daily database backups
 ```
+Data and code are kept strictly apart: nothing above is inside the project folder, so the repository
+([`Alnahda-college/omrstudio`](https://github.com/Alnahda-college/omrstudio), private, branch `main`)
+can never carry exam or student data. `.gitignore` additionally drops the PyInstaller output
+(`build*`, `dist*`), `__pycache__`, the generated `assets\omrstudio.ico` and any `*.db`, so a clone holds
+only source, tests, docs, the app icon source and `vendor/omrchecker`.
 
 ## Design decisions
 - **Built on OMRChecker, not a fork of its CLI.** OMR Studio reuses the template format, pre-processors

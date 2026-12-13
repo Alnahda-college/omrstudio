@@ -221,6 +221,16 @@ in English and Arabic (right-to-left).
 
 ## Install & run
 
+### Source code
+The project lives in the private repository
+[`Alnahda-college/omrstudio`](https://github.com/Alnahda-college/omrstudio) (branch `main`):
+```bat
+git clone https://github.com/Alnahda-college/omrstudio.git OMRStudio
+```
+Only the source is tracked. The build and install folders (`build*`, `dist*`), `__pycache__`, the generated
+`assets\omrstudio.ico` and any `*.db` are ignored, so **no exam or student data is ever committed** — your
+data lives outside the project, in `Documents\OMR Studio` (see [Where your data lives](#where-your-data-lives)).
+
 ### Option A — run from source
 ```bat
 cd OMRStudio
