@@ -1,0 +1,19 @@
+# OMR Studio
+PySide6>=6.7
+qtawesome>=1.3
+opencv-python>=4.8
+numpy>=1.25
+openpyxl>=3.1
+PyMuPDF>=1.23
+pywin32>=306 ; sys_platform == "win32"
+Pillow>=10
+
+# vendored OMRChecker engine (vendor/omrchecker)
+jsonschema>=4.17
+dotmap>=1.3.30
+deepmerge>=1.1
+rich>=13.4
+screeninfo>=0.8.1
+
+# build
+pyinstaller>=6.0
