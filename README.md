@@ -42,9 +42,18 @@ in English and Arabic (right-to-left).
   form, then fine-tuned on the ~500 printed bubbles: a sheet that was printed a little larger or smaller than the
   form the template was made from (a printer's "fit to page"), or stretched by the feeder, used to end up 5–19 px
   off at the far columns, so marks there were measured on bare paper and reported as *not answered* (a whole
-  sheet in the worst case, or a student ID with a "?"). Now every block lands within about 2 px. Switch it off in
-  **Settings → Recognition → Fine-tune each scan on the printed bubbles**; **Re-read all sheets** applies it to
-  sheets that were scanned earlier (manual corrections are kept).
+  sheet in the worst case, or a student ID with a "?"). Now every block lands within about 2 px. On some forms
+  the match with the blank form is plain luck (mostly identical bubbles, few distinctive features) and lands a
+  sheet 10–30 px off, or fails ("could not be matched"): such a sheet is then **found again on its bubbles
+  alone** — the bubble grid is located as a whole and checked against every box at once, so it can never end up
+  one row or column off. Switch it off in **Settings → Recognition → Fine-tune each scan on the printed bubbles**;
+  **Re-read all sheets** applies it to sheets that were scanned earlier (manual corrections are kept).
+- **Warns when the printing does not match the answer sheet.** If the student-ID grid or a block of questions of
+  a printed sheet sits a whole row or column away from where the answer sheet (layout) has it, every mark in it
+  would be read wrong — e.g. a student ID read one digit too high everywhere. Moving the page cannot fix one box,
+  so the sheet is flagged in red on Review (*printed differently from the answer sheet*): duplicate the answer
+  sheet, move that box in the form editor and use the copy for that printing. Sheets that match are never
+  flagged. Switch: **Settings → Review → Flag boxes that the printing puts somewhere else**.
 - **Reading area.** Printed bubbles are outlines; measuring the outline along with the inside makes every empty
   bubble look partly filled. **Automatic** (the default for new forms) looks at the blank form and measures the
   largest part of each bubble that stays clear of the printed circle; you can also choose *Most of the bubble*,
@@ -303,8 +312,9 @@ python tests\test_straighten.py       :: a crooked form scan is straightened (ti
                                       ::  marks at the ends of wide rows read cleanly, the reading area keeps
                                       ::  clear of the printed outline, saved templates keep their own
 python tests\test_lattice_align.py    :: sheets printed too large / stretched read correctly only with the bubble-lattice
-                                      ::  alignment, an aligned page is left alone, a slip by a whole column is never
-                                      ::  taken for alignment, the setting switches it off
+                                      ::  alignment, an aligned page is left alone, a page a whole row/column off (or
+                                      ::  far off) is put back exactly, a page the keypoints reject is placed on its
+                                      ::  bubbles, a box printed one row lower is flagged, the setting switches it off
 python tests\test_reading_robustness.py 30 50 70 :: false double answers / false alarms / silent errors
                                          ::  under real-world marks (bad erasures, overfill, show-through,
                                          ::  black-letter forms, boxes drawn off) at several sensitivities
@@ -404,9 +414,20 @@ at 100 dpi a bubble is only about 11 pixels wide, so one or two pixels already m
 The sheet was printed or scanned at a slightly different size than the form the template was made from, and the
 reading windows (about half a bubble wide) landed beside the bubbles, mostly toward the right and bottom of the
 page. OMR Studio now corrects this by itself (**Settings → Recognition → Fine-tune each scan on the printed
-bubbles**, on by default). For exams read before this existed, use **Re-read all sheets** once. If a question is
-still reported as not answered, check the paper: a bubble marked very lightly in pencil, or in a colour the scanner
-drops (some scanners wash out blue ink in grayscale mode), is not on the scan either.
+bubbles**, on by default). It also covers sheets the match with the blank form placed far off or rejected — on
+the ANAT210 final (Dec 2026) that was half of the 56 sheets, 84 of the 560 keyed answers read "not answered" and
+2 sheets "could not be matched"; after the update every sheet read completely. For exams read before this
+existed, use **Re-read all sheets** once. If a question is still reported as not answered, check the paper: a
+bubble marked very lightly in pencil, or in a colour the scanner drops (some scanners wash out blue ink in
+grayscale mode), is not on the scan either. Pencil (HB/2B) reads best; black pen next.
+
+**Every student ID of an exam starts with the wrong digits (e.g. 36… instead of 25…). Why?**
+The sheets come from a different printing of the form, in which the student-ID grid sits one row lower than on
+the form the answer sheet (layout) was made from: every digit is then read one too high. OMR Studio flags such
+sheets in red on Review (*the student-ID grid sits one row lower than in the answer sheet*). Use an answer sheet
+that matches the printing — for the AlNahda form there are two: *AlNahda sheet · ID + 40 MCQ + 20 Matching*
+(the usual printing) and *AlNahda sheet · ID one row lower (ANAT210 print)* — or duplicate the answer sheet and
+move the ID box in the form editor. Check a printed sheet against the answer sheet before a big exam.
 
 ## Credits & licences
 - Recognition engine: [OMRChecker](https://github.com/Udayraj123/OMRChecker) by Udayraj Deshmukh and

@@ -16,6 +16,7 @@ from .aligner import AlignmentError, FeatureAligner, align_markers, warp_to_page
 from .lattice import refine_to_lattice, window_centres
 from .omr_bridge import load_template
 from .reader import classify_fields, measure, reading_params, template_bubbles
+from .straighten import MAX_TILT_DEG, MIN_TILT_DEG, _tilt_matrix, lattice_tilt
 
 
 @dataclass
@@ -58,6 +59,7 @@ class LayoutRuntime:
         self.page_check = bool(info.get("page_check", kind_designed))
         self._features = None
         self._blocks = None
+        self._block_names: list[str] = []
 
     def _apply_offsets(self, offsets: dict):
         """Move bubbles onto unevenly spaced printed columns/rows (measured by snap-to-bubbles)."""
@@ -83,8 +85,43 @@ class LayoutRuntime:
     # ------------------------------------------------------------------
     def _window_blocks(self):
         if self._blocks is None:
-            self._blocks = window_centres(self.template)
+            self._blocks, self._block_names = window_centres(self.template, names=True)
         return self._blocks
+
+    def _refine(self, page: np.ndarray):
+        """Fine alignment on the printed bubbles; whatever goes wrong there, the sheet is still read."""
+        try:
+            return refine_to_lattice(page, self._window_blocks())
+        except Exception:
+            return None, {"applied": False, "reason": "error"}
+
+    def _lattice_start(self, gray: np.ndarray) -> np.ndarray:
+        """Scan -> page by size alone, straightened by the tilt of the bubble rows (start of a placement by bubbles)."""
+        h, w = gray.shape[:2]
+        S = np.diag([self.page_w / float(w), self.page_h / float(h), 1.0])
+        try:
+            t = lattice_tilt(cv2.resize(gray, (self.page_w, self.page_h), interpolation=cv2.INTER_AREA))
+        except cv2.error:
+            t = None
+        if t is not None and MIN_TILT_DEG <= max(abs(t[0]), abs(t[1])) <= MAX_TILT_DEG:
+            S = _tilt_matrix(t[0], t[1], self.page_w, self.page_h) @ S
+        return S
+
+    def _meta(self, how: str, lat: dict) -> dict:
+        """Alignment meta; blocks printed a row/column away from the layout are named (see lattice._offgrid)."""
+        lat = dict(lat)
+        if lat.get("offgrid"):
+            names = getattr(self, "_block_names", [])
+            by_name = {b.name: b for b in self.template.field_blocks}
+            out = []
+            for i, cols, rows, own, cover in lat["offgrid"]:
+                name = names[i] if i < len(names) else ""
+                labels = list(getattr(by_name.get(name), "parsed_field_labels", []) or [])
+                out.append({"block": name, "id": name == self.info.get("id_field") or name in self.id_labels,
+                            "first": labels[0] if labels else "", "last": labels[-1] if labels else "",
+                            "cols": int(cols), "rows": int(rows), "own": own, "cover": cover})
+            lat["offgrid"] = out
+        return {"align": how, "lattice": lat}
 
     def align(self, gray: np.ndarray, name: str = "page", manual_corners: dict | None = None,
               auto_rotate: bool = True, refine: bool = True):
@@ -110,17 +147,32 @@ class LayoutRuntime:
                 if ref is None:
                     raise AlignmentError("config", "The reference image of the blank form is missing.")
                 self._features = FeatureAligner(ref, self.page_w, self.page_h)
-            H = self._features.homography(gray)
-            aligned = self._features.warp(gray, H)
-            if not refine:
-                return aligned, {"align": "features"}
+            failure, aligned, lat = None, None, {}
             try:
-                H2, lat = refine_to_lattice(aligned, self._window_blocks())
-            except Exception:  # the fine alignment is a bonus: whatever goes wrong, the sheet is still read
-                H2, lat = None, {"applied": False, "reason": "error"}
-            if H2 is None:
-                return aligned, {"align": "features", "lattice": lat}
-            return self._features.warp(gray, H2 @ H), {"align": "features", "lattice": lat}  # one resampling only
+                H = self._features.homography(gray)
+            except AlignmentError as e:
+                if not refine:
+                    raise
+                H, failure = None, e
+            if H is not None:
+                aligned = self._features.warp(gray, H)
+                if not refine:
+                    return aligned, {"align": "features"}
+                H2, lat = self._refine(aligned)
+                if H2 is not None:
+                    return self._features.warp(gray, H2 @ H), self._meta("features", lat)  # one resampling only
+                if not lat.get("lost"):
+                    return aligned, self._meta("features", lat)
+            # the keypoints failed, or left the page where even the global search could not place it: place it on
+            # its printed bubbles alone, starting from the scan scaled to the page and straightened
+            S = self._lattice_start(gray)
+            H3, lat3 = self._refine(self._features.warp(gray, S))
+            if H3 is not None or lat3.get("reason") == "already aligned":
+                M = S if H3 is None else H3 @ S
+                return self._features.warp(gray, M), self._meta("lattice", lat3)
+            if failure is not None:
+                raise failure
+            return aligned, self._meta("features", lat)
         ops = self.template.image_instance_ops
         out = ops.apply_preprocessors(name, gray, self.template)
         if out is None:

@@ -29,15 +29,42 @@ DEFAULT_KEY = "A"
 
 @dataclass
 class Issue:
-    kind: str  # error | id_* | version | multi | uncertain | blank
+    kind: str  # error | layout | id_* | version | multi | uncertain | blank
     label: str = ""
     text: str = ""
     severity: str = "warn"  # error | warn | blank (unanswered: shown in its own colour)
 
 
 # most urgent first: the order of the problem list on the Review tab
-ISSUE_ORDER = {"error": 0, "id_blank": 1, "id_partial": 1, "id_multi": 1, "id_unknown": 2, "id_duplicate": 2,
-               "version": 2, "multi": 3, "uncertain": 4, "blank": 5}
+ISSUE_ORDER = {"error": 0, "layout": 0, "id_blank": 1, "id_partial": 1, "id_multi": 1, "id_unknown": 2,
+               "id_duplicate": 2, "version": 2, "multi": 3, "uncertain": 4, "blank": 5}
+
+
+def layout_mismatch_issues(meta: dict | None) -> list:
+    """Boxes printed a whole row/column away from where the answer sheet (layout) has them.
+
+    The page itself was placed correctly, but one box of this printing sits elsewhere (e.g. a student-ID grid one
+    row lower, which reads every digit one too high). Moving the page cannot fix that; the layout must match the
+    printing, so the sheet is flagged (``engine.lattice._offgrid`` finds such boxes)."""
+    where = {(0, 1): tr("one row lower"), (0, -1): tr("one row higher"),
+             (1, 0): tr("one column further right"), (-1, 0): tr("one column further left")}
+    out = []
+    for box in (((meta or {}).get("lattice") or {}).get("offgrid") or []):
+        w = where.get((box.get("cols"), box.get("rows")))
+        if not w:
+            continue
+        if box.get("id"):
+            out.append(Issue("layout", "_id", tr("The student-ID grid on this sheet sits {where} than in the answer "
+                                                 "sheet (layout), so the ID is read wrong. Choose the answer sheet "
+                                                 "that matches this printing.", where=w), "error"))
+            continue
+        first, last = str(box.get("first") or ""), str(box.get("last") or "")
+        a = first[1:] if first[:1] in "qQ" and first[1:].isdigit() else first
+        b = last[1:] if last[:1] in "qQ" and last[1:].isdigit() else last
+        out.append(Issue("layout", first, tr("Questions {a}–{b} on this sheet sit {where} than in the answer sheet "
+                                             "(layout), so they are read wrong. Choose the answer sheet that matches "
+                                             "this printing.", a=a, b=b, where=w), "error"))
+    return out
 
 
 def norm_code(code) -> str:
@@ -302,6 +329,8 @@ class ExamSession(QObject):
         out = []
         rd, manual = s["read_data"], s["manual"]
         code = s.get("student_code") or ""
+        if SETTINGS["flag_layout_mismatch"]:  # an ID typed in by hand no longer depends on the printed grid
+            out += [i for i in layout_mismatch_issues(rd.get("meta")) if not (i.label == "_id" and manual.get("_id"))]
         if self.has_id and SETTINGS["flag_id_problems"] and not manual.get("_id"):
             st = rd.get("id_status")
             if not code or st == "blank":

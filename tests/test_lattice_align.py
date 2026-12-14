@@ -136,31 +136,104 @@ def test_a_page_that_is_already_aligned_is_left_alone():
         assert res.ok and not res.meta["lattice"]["applied"]
 
 
-def test_a_slip_by_a_whole_column_is_never_taken_for_alignment():
-    """A grid looks the same one column over: such a 'fit' would read every answer one choice off.
+def landing_error(rt: LayoutRuntime, Hm: np.ndarray, M: np.ndarray) -> float:
+    """Largest distance (px) between where the refined page puts a reading window and where it really belongs.
 
-    Whatever the page looks like, a refinement may only nudge bubbles (never by more than about one bubble
-    diameter), and a page that is a whole column off is not 'fixed' by moving it one column.
-    """
-    from omrstudio.engine.lattice import MAX_SHIFT_DIA
-    from omrstudio.engine.straighten import find_bubbles
+    The scan is the form moved by ``M``; a correct refinement ``Hm`` undoes it, so ``Hm @ M`` is the identity on
+    every window. Unlike "the nearest printed bubble", this cannot be fooled by a slip onto the neighbour."""
+    pts = np.vstack(blocks_of(rt))
+    back = cv2.perspectiveTransform(pts.reshape(-1, 1, 2), Hm @ M).reshape(-1, 2)
+    return float(np.hypot(*(back - pts).T).max())
 
+
+def test_a_page_a_whole_row_or_column_off_is_put_back_exactly():
+    """A grid looks the same one column over: a 'fit' there would read every answer one choice off.
+
+    The step-by-step search never takes such a slip (it may only nudge a page by about a bubble). A page it cannot
+    reach is located by the global search, which uses every box at once - boxes with different spacings cannot all
+    slip together - and it must put the page back exactly where the form is."""
     with tempfile.TemporaryDirectory() as td:
         rt = build_runtime(Path(td))
         gx, gy = ts.grids()["mcq"]
-        col = gx[1] - gx[0]
-        for dx in (col, -col, 2 * col):
-            scan = warped(ts.page(), stretch(1.0, 1.0, dx, 0.0))
-            Hm, info = refine_to_lattice(scan, blocks_of(rt))
-            assert Hm is None, (dx, info)
-        for dx, dy in [(a, b) for a in range(-30, 31, 7) for b in range(-30, 31, 7)]:
-            scan = warped(ts.page(), stretch(1.0, 1.0, dx, dy))
-            Hm, info = refine_to_lattice(scan, blocks_of(rt))
-            if Hm is None:
+        col, row = gx[1] - gx[0], gy[1] - gy[0]
+        shifts = [(col, 0), (-col, 0), (2 * col, 0), (0, row), (0, -row), (col, row), (-col, -2 * row)]
+        shifts += [(a, b) for a in range(-30, 31, 10) for b in range(-30, 31, 10)]
+        for dx, dy in shifts:
+            M = stretch(1.0, 1.0, dx, dy)
+            Hm, info = refine_to_lattice(warped(ts.page(), M), blocks_of(rt))
+            if (dx, dy) == (0, 0):
+                assert Hm is None, info
                 continue
-            pts, dia = find_bubbles(scan)
-            moved = cv2.perspectiveTransform(pts.reshape(-1, 1, 2).astype(np.float64), Hm).reshape(-1, 2) - pts
-            assert float(np.hypot(moved[:, 0], moved[:, 1]).max()) <= MAX_SHIFT_DIA * dia + 0.5, (dx, dy, info)
+            assert Hm is not None, (dx, dy, info)
+            assert landing_error(rt, Hm, M) < 1.5, (dx, dy, info, landing_error(rt, Hm, M))
+
+
+def test_a_page_far_off_is_found_again_and_read_correctly():
+    """The ANAT210 final (2026-12): the keypoints placed half the sheets 10-30 px off, with a wrong scale and some
+    perspective. Every mark was then measured on bare paper ('not answered'); the bubbles place the page again."""
+    with tempfile.TemporaryDirectory() as td:
+        rt = build_runtime(Path(td))
+        far = stretch(1.05, 0.96, 24.0, -28.0)
+        far[2, 0] = 1.5e-5  # a little perspective, as a wrong homography leaves it
+        wrong_off, _, _ = wrong_answers(rt, far, refine=False)
+        assert wrong_off > 40, f"the test page must be far enough off to break the reading ({wrong_off})"
+        wrong_on, applied, metas = wrong_answers(rt, far, refine=True)
+        assert wrong_on == 0, (wrong_on, metas)
+        assert applied == 4 and all(m.get("boot", {}).get("used") for m in metas), metas
+
+
+def test_when_the_keypoints_fail_the_bubbles_place_the_page():
+    """A scan the keypoint matcher refuses is placed by its printed bubbles alone (scaled, straightened, located)."""
+    from omrstudio.engine.aligner import AlignmentError
+
+    class FailingAligner(StubAligner):
+        def homography(self, gray):
+            raise AlignmentError("features", "The scan could not be matched reliably with the blank form.")
+
+    with tempfile.TemporaryDirectory() as td:
+        rt = build_runtime(Path(td))
+        rt._features = FailingAligner(np.eye(3))
+        params = reading_params(50)
+        for truth, page in sheets():
+            scan = cv2.resize(ts.tilted(page, 0.4), (850, 1190), interpolation=cv2.INTER_AREA)  # another size, crooked
+            res = rt.process(scan, "sheet", params)
+            assert res.ok and res.meta["align"] == "lattice", (res.error, res.meta)
+            wrong = [q for q, v in truth.items() if res.answers.get(q) != v]
+            assert not wrong, (wrong, res.meta)
+            off = rt.process(scan, "sheet", params, refine=False)
+            assert not off.ok and off.error_code == "features", "with the fine-tuning off the old message stays"
+
+
+def test_a_box_printed_one_row_lower_is_reported_not_moved():
+    """The same final: its student-ID grid was printed one row lower than on the form the layout was made from, so
+    every digit read one too high. Moving the page cannot fix one box; the sheet is flagged instead."""
+    from omrstudio.session import layout_mismatch_issues
+
+    with tempfile.TemporaryDirectory() as td:
+        rt = build_runtime(Path(td))
+        rt._features = StubAligner(np.eye(3))
+        params = reading_params(50)
+        filled = {"id": [(3, i) for i in range(7)]}  # ID 3333333
+        normal = rt.process(ts.page(filled=filled), "sheet", params)
+        assert normal.ok and normal.student_code == "3333333", normal.student_code
+        assert not normal.meta["lattice"].get("offgrid"), normal.meta["lattice"]
+        assert layout_mismatch_issues(normal.meta) == []
+
+        rt2 = build_runtime(Path(td), "id_higher")  # the layout expects the ID grid one row higher than printed
+        pitch = ts.grids()["id"][1][1] - ts.grids()["id"][1][0]
+        for block in rt2.template.field_blocks:
+            if block.name == "StudentID":
+                for strip in block.traverse_bubbles:
+                    for b in strip:
+                        b.y -= pitch
+        rt2._features = StubAligner(np.eye(3))
+        res = rt2.process(ts.page(filled=filled), "sheet", params)
+        assert res.ok and res.student_code == "4444444", res.student_code  # read one too high, as on that final
+        off = res.meta["lattice"].get("offgrid") or []
+        assert [(o["block"], o["id"], o["cols"], o["rows"]) for o in off] == [("StudentID", True, 0, 1)], off
+        issues = layout_mismatch_issues(res.meta)
+        assert len(issues) == 1 and issues[0].kind == "layout" and issues[0].label == "_id", issues
+        assert "one row lower" in issues[0].text, issues[0].text
 
 
 def test_pages_without_bubbles_are_passed_through():

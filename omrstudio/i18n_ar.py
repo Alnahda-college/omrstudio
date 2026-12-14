@@ -1313,4 +1313,27 @@ AR = {
         "ضبط كل ورقة بدقة على الدوائر المطبوعة",
     "Sheets of your own form that were printed a little larger or smaller than the form the template was made from, or stretched by the feeder, are lined up on their printed bubbles so every mark is read on the bubble itself. Turn off only to compare with the old reading.":
         "الأوراق المطبوعة من نموذجك الخاص بحجم أكبر أو أصغر قليلًا من النموذج الذي أُنشئ منه القالب، أو التي تمدّدت أثناء المرور في وحدة التغذية، تُضبط على الدوائر المطبوعة نفسها فتُقرأ كل علامة على دائرتها تمامًا. أوقف الخيار فقط للمقارنة بالقراءة القديمة.",
+    "Sheets of your own form are lined up on their printed bubbles, so every mark is read on the bubble itself — also sheets printed a little larger or smaller, stretched by the feeder, or that the form match placed far off or could not place at all. Turn off only to compare with the old reading.":
+        "تُضبط أوراق نموذجك الخاص على دوائرها المطبوعة، فتُقرأ كل علامة على دائرتها تمامًا — وكذلك الأوراق المطبوعة بحجم أكبر أو أصغر قليلًا، أو التي تمدّدت في وحدة التغذية، أو التي وضعتها مطابقة النموذج بعيدًا عن موضعها أو لم تتمكّن من وضعها أصلًا. أوقف الخيار فقط للمقارنة بالقراءة القديمة.",
+    # a box printed a whole row/column away from the answer sheet (layout)
+    "one row lower":
+        "أدنى بصفٍّ واحد",
+    "one row higher":
+        "أعلى بصفٍّ واحد",
+    "one column further right":
+        "مُزاحةً عمودًا واحدًا إلى اليمين",
+    "one column further left":
+        "مُزاحةً عمودًا واحدًا إلى اليسار",
+    "The student-ID grid on this sheet sits {where} than in the answer sheet (layout), so the ID is read wrong. Choose the answer sheet that matches this printing.":
+        "شبكة رقم الطالب في هذه الورقة {where} عن موضعها في نموذج ورقة الإجابة، لذا يُقرأ الرقم خطأً. اختر نموذج ورقة الإجابة المطابق لهذه الطباعة.",
+    "Questions {a}–{b} on this sheet sit {where} than in the answer sheet (layout), so they are read wrong. Choose the answer sheet that matches this printing.":
+        "الأسئلة {a}–{b} في هذه الورقة {where} عن موضعها في نموذج ورقة الإجابة، لذا تُقرأ خطأً. اختر نموذج ورقة الإجابة المطابق لهذه الطباعة.",
+    "printed differently from the answer sheet":
+        "مطبوعة بخلاف نموذج ورقة الإجابة",
+    "Using your own form: a sheet flagged “printed differently from the answer sheet” comes from a printing in which the student-ID grid or a block of questions sits a whole row or column away. Duplicate the answer sheet, move that box onto the printed bubbles in the form editor, and use the copy for exams printed that way.":
+        "استخدام نموذجك الخاص: الورقة المعلَّمة بعبارة «مطبوعة بخلاف نموذج ورقة الإجابة» جاءت من طبعة تقع فيها شبكة رقم الطالب أو مجموعة من الأسئلة بعيدًا بصفٍّ أو عمود كامل. انسخ نموذج ورقة الإجابة، وانقل ذلك المربع فوق الدوائر المطبوعة في محرّر النموذج، واستخدم النسخة للاختبارات المطبوعة بهذه الطريقة.",
+    "Flag boxes that the printing puts somewhere else":
+        "التنبيه على المربعات التي تضعها الطباعة في غير مكانها",
+    "If the student-ID grid or a block of questions is printed a whole row or column away from where the answer sheet (layout) has it, every mark in it would be read wrong. Such sheets are flagged so you can choose the matching answer sheet. Works for your own forms.":
+        "إذا طُبعت شبكة رقم الطالب أو مجموعة من الأسئلة بعيدًا بصفٍّ أو عمود كامل عن موضعها في نموذج ورقة الإجابة، فستُقرأ كل علامة فيها خطأً. تُعلَّم هذه الأوراق لتختار نموذج الورقة المطابق. يعمل مع نماذجك الخاصة.",
 }

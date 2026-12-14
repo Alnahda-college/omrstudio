@@ -124,7 +124,8 @@ class Segmented(QWidget):
 
 
 ISSUE_LOOK = {  # problem kind -> (icon, colour token or settings colour key)
-    "error": ("error", "danger"), "id_blank": ("id_card", "flag"), "id_partial": ("id_card", "flag"),
+    "error": ("error", "danger"), "layout": ("error", "danger"),
+    "id_blank": ("id_card", "flag"), "id_partial": ("id_card", "flag"),
     "id_multi": ("id_card", "flag"), "id_unknown": ("id_card", "flag"), "id_duplicate": ("id_card", "flag"),
     "version": ("version", "flag"), "multi": ("multi", "flag"), "uncertain": ("unclear", "flag"),
     "blank": ("blank", "blank"),
@@ -152,6 +153,8 @@ def issue_summary(counts) -> str:
         return tr("Not readable")
     n_id = sum(n for k, n in counts.items() if k.startswith("id_"))
     parts = []
+    if counts.get("layout"):
+        parts.append(tr("printed differently from the answer sheet"))
     if n_id:
         parts.append(tr("ID problem"))
     if counts.get("version"):

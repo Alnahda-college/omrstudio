@@ -221,9 +221,10 @@ class SettingsDialog(QDialog):
                         "marked one. Each exam can be adjusted on its Review tab (Sensitivity button)."))
         self._toggle(form, "auto_rotate", tr("Fix upside-down and sideways scans"))
         self._toggle(form, "refine_alignment", tr("Fine-tune each scan on the printed bubbles"),
-                     tr("Sheets of your own form that were printed a little larger or smaller than the form the "
-                        "template was made from, or stretched by the feeder, are lined up on their printed bubbles "
-                        "so every mark is read on the bubble itself. Turn off only to compare with the old reading."))
+                     tr("Sheets of your own form are lined up on their printed bubbles, so every mark is read on the "
+                        "bubble itself — also sheets printed a little larger or smaller, stretched by the feeder, or "
+                        "that the form match placed far off or could not place at all. Turn off only to compare with "
+                        "the old reading."))
         self._toggle(form, "straighten_form", tr("Straighten a tilted form scan"),
                      tr("When you load a scan of your own form into the template editor, a page that went through "
                         "the scanner crooked is straightened first, so the boxes sit squarely on the bubbles. "
@@ -240,6 +241,10 @@ class SettingsDialog(QDialog):
         self._toggle(form, "flag_id_problems", tr("Flag blank or incomplete student IDs"))
         self._toggle(form, "flag_unknown_id", tr("Flag IDs that are not in the class list"))
         self._toggle(form, "flag_duplicate_id", tr("Flag the same ID on two sheets"))
+        self._toggle(form, "flag_layout_mismatch", tr("Flag boxes that the printing puts somewhere else"),
+                     tr("If the student-ID grid or a block of questions is printed a whole row or column away from "
+                        "where the answer sheet (layout) has it, every mark in it would be read wrong. Such sheets "
+                        "are flagged so you can choose the matching answer sheet. Works for your own forms."))
         self._toggle(form, "review_auto_advance", tr("Move to the next question after typing an answer"))
         self._toggle(form, "review_zoom_to_issue", tr("Zoom to the problem on the scan"))
         for key, text in (("color_correct", tr("Colour: correct")), ("color_wrong", tr("Colour: wrong")),

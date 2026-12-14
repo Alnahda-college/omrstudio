@@ -55,6 +55,7 @@ DEFAULTS = {
     "flag_id_problems": True,
     "flag_unknown_id": True,
     "flag_duplicate_id": True,
+    "flag_layout_mismatch": True,  # a box printed a row/column away from the answer sheet (layout) is flagged
     "review_auto_advance": True,
     "review_zoom_to_issue": True,
     "color_correct": "#1E9E62",

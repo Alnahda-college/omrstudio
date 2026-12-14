@@ -104,6 +104,22 @@ def selftest() -> int:
             report["straighten_tilt"] = tilt["tilt"]
             report["straighten_ok"] = bool(tilt["applied"] and abs(tilt["tilt"] - 1.2) < 0.15 and left is not None
                                            and max(abs(left[0]), abs(left[1])) < 0.1)
+            import numpy as np  # a page the keypoints left far off is found again on its printed bubbles
+
+            from .engine.lattice import refine_to_lattice, window_centres
+
+            blocks = window_centres(rt.template)
+            page = cv2.resize(blank, (rt.page_w, rt.page_h), interpolation=cv2.INTER_AREA)
+            M = np.array([[1.03, 0.0, 18.0], [0.0, 0.97, -22.0], [0.0, 0.0, 1.0]])
+            far = cv2.warpPerspective(page, M, (rt.page_w, rt.page_h), flags=cv2.INTER_LINEAR, borderValue=255)
+            Hm, lat = refine_to_lattice(far, blocks)
+            H0, _ = refine_to_lattice(page, blocks)  # where the undisturbed page lands (its own fine fit, if any)
+            H0 = np.eye(3) if H0 is None else H0
+            pts = np.vstack(blocks).reshape(-1, 1, 2)
+            miss = (float(np.abs(cv2.perspectiveTransform(pts, Hm @ M) - cv2.perspectiveTransform(pts, H0)).max())
+                    if Hm is not None else 99.0)
+            report["lattice_miss_px"] = round(miss, 2)
+            report["lattice_ok"] = bool(Hm is not None and miss < 1.5 and (lat.get("boot") or {}).get("used"))
             pdf = Path(td) / "sheet.pdf"
             export_pdf(pdf, g, copies=2)
             report["pdf_pages"] = sum(1 for _ in iter_pages(pdf))
@@ -127,7 +143,8 @@ def selftest() -> int:
 
         report["twain_sources"] = [s["name"] for s in twain_thread.twain_sources(refresh=True, timeout=60)]
         report["twain_helper"] = twain_thread.helper_answered
-        report["ok"] = bool(report["read_ok"] and report["straighten_ok"] and report["pdf_pages"] == 2 and
+        report["ok"] = bool(report["read_ok"] and report["straighten_ok"] and report["lattice_ok"] and
+                            report["pdf_pages"] == 2 and
                             report["report_pdf_pages"] >= 1 and
                             "CropOnMarkers" in report["omrchecker_processors"] and report["twain_helper"])
     except Exception as e:  # report, never crash

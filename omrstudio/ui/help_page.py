@@ -51,6 +51,7 @@ def help_html() -> str:
 <li>{tr('The answer key can be scanned too: Answer key → Scan key sheet. Questions you leave empty in the key are skipped everywhere (switch “Only questions in the key” off to check every question).')}</li>
 <li>{tr('Using your own form: if some circles of a box are off the printed bubbles, drag a circle sideways to move its whole column, or up/down to move its whole row.')}</li>
 <li>{tr('Using your own form: make the template from a scan of the same printing your students get. A crooked scan of the form is straightened automatically. Solid marks reported as “unclear” at the ends of long rows mean the boxes sit beside the bubbles: load the form scan again, press Snap all boxes, save, then Re-read all sheets.')}</li>
+<li>{tr('Using your own form: a sheet flagged “printed differently from the answer sheet” comes from a printing in which the student-ID grid or a block of questions sits a whole row or column away. Duplicate the answer sheet, move that box onto the printed bubbles in the form editor, and use the copy for exams printed that way.')}</li>
 <li>{tr('Several models (versions A, B…) in one exam: choose the number of versions when creating the exam and enter one key per version. Without version bubbles, scan each version’s stack separately and choose its version on the Scan step.')}</li>
 </ul>
 <h2>{tr('Colours on the Review tab')}</h2>
