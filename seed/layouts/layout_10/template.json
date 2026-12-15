@@ -1,0 +1,173 @@
+{
+ "pageDimensions": [
+  826,
+  1169
+ ],
+ "bubbleDimensions": [
+  20,
+  20
+ ],
+ "preProcessors": [],
+ "fieldBlocks": {
+  "StudentID": {
+   "origin": [
+    77,
+    154
+   ],
+   "bubbleDimensions": [
+    10,
+    10
+   ],
+   "direction": "vertical",
+   "bubbleValues": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "bubblesGap": 21.44,
+   "labelsGap": 25.67,
+   "fieldLabels": [
+    "id1..7"
+   ]
+  },
+  "Q1": {
+   "origin": [
+    103,
+    437
+   ],
+   "bubbleDimensions": [
+    12,
+    12
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 36.33,
+   "labelsGap": 26.78,
+   "fieldLabels": [
+    "q1..10"
+   ]
+  },
+  "Q11": {
+   "origin": [
+    293,
+    437
+   ],
+   "bubbleDimensions": [
+    12,
+    12
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 32.0,
+   "labelsGap": 26.78,
+   "fieldLabels": [
+    "q11..20"
+   ]
+  },
+  "Q21": {
+   "origin": [
+    475,
+    437
+   ],
+   "bubbleDimensions": [
+    12,
+    12
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 36.33,
+   "labelsGap": 26.78,
+   "fieldLabels": [
+    "q21..30"
+   ]
+  },
+  "Q31": {
+   "origin": [
+    80,
+    775
+   ],
+   "bubbleDimensions": [
+    12,
+    12
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "bubblesGap": 28.27,
+   "labelsGap": 29.78,
+   "fieldLabels": [
+    "q31..40"
+   ]
+  },
+  "Q41": {
+   "origin": [
+    455,
+    775
+   ],
+   "bubbleDimensions": [
+    12,
+    12
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "bubblesGap": 28.09,
+   "labelsGap": 29.78,
+   "fieldLabels": [
+    "q41..50"
+   ]
+  }
+ },
+ "emptyValue": "",
+ "customLabels": {
+  "StudentID": [
+   "id1..7"
+  ]
+ }
+}

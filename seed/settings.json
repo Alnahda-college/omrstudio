@@ -1,0 +1,80 @@
+{
+  "language": "en",
+  "theme": "light",
+  "auto_backup": true,
+  "backup_keep": 10,
+  "confirm_deletes": true,
+  "autosave_edits": false,
+  "show_tips": true,
+  "scan_driver": "auto",
+  "scan_dpi": 200,
+  "scan_color": "gray",
+  "scan_feeder": true,
+  "scan_duplex": false,
+  "scan_paper": "auto",
+  "scan_double_feed": true,
+  "scan_show_driver_ui": false,
+  "scan_on_problem": "end",
+  "keep_page_images": true,
+  "watch_delete_after_import": false,
+  "sound_on_finish": true,
+  "reading_sensitivity": 50,
+  "sensitivity": 0,
+  "auto_rotate": true,
+  "refine_alignment": true,
+  "straighten_form": true,
+  "detect_key_by_zero_id": true,
+  "flag_blank": true,
+  "flag_multi": true,
+  "flag_uncertain": true,
+  "uncertain_margin": 6,
+  "flag_id_problems": true,
+  "flag_unknown_id": true,
+  "flag_duplicate_id": true,
+  "flag_layout_mismatch": true,
+  "review_auto_advance": true,
+  "review_zoom_to_issue": true,
+  "color_correct": "#1E9E62",
+  "color_wrong": "#D93B3B",
+  "color_flag": "#E8A317",
+  "color_blank": "#8B5CF6",
+  "default_key_only": true,
+  "default_points": 1.0,
+  "default_penalty": 0.0,
+  "default_multi_policy": "wrong",
+  "default_pass_percent": 50.0,
+  "grade_scale": [
+    [
+      90,
+      "A"
+    ],
+    [
+      80,
+      "B"
+    ],
+    [
+      70,
+      "C"
+    ],
+    [
+      60,
+      "D"
+    ],
+    [
+      50,
+      "E"
+    ],
+    [
+      0,
+      "F"
+    ]
+  ],
+  "decimals": 2,
+  "institution": "",
+  "report_include_images": false,
+  "report_show_rank": true,
+  "similarity_enabled": true,
+  "similarity_min_shared": 5,
+  "similarity_ratio": 0.75,
+  "settings_rev": 2
+}

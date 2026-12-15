@@ -1,0 +1,143 @@
+{
+ "pageDimensions": [
+  826,
+  1169
+ ],
+ "bubbleDimensions": [
+  20,
+  20
+ ],
+ "preProcessors": [],
+ "fieldBlocks": {
+  "StudentID": {
+   "origin": [
+    95,
+    171
+   ],
+   "bubbleDimensions": [
+    10,
+    10
+   ],
+   "direction": "vertical",
+   "bubbleValues": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "bubblesGap": 20.37,
+   "labelsGap": 24.24,
+   "fieldLabels": [
+    "id1..7"
+   ]
+  },
+  "Q1": {
+   "origin": [
+    121,
+    439
+   ],
+   "bubbleDimensions": [
+    11,
+    11
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 34.6,
+   "labelsGap": 25.07,
+   "fieldLabels": [
+    "q1..10"
+   ]
+  },
+  "Q31": {
+   "origin": [
+    103,
+    753
+   ],
+   "bubbleDimensions": [
+    12,
+    12
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "bubblesGap": 26.57,
+   "labelsGap": 27.99,
+   "fieldLabels": [
+    "q31..40"
+   ]
+  },
+  "Q11": {
+   "origin": [
+    302,
+    438
+   ],
+   "bubbleDimensions": [
+    11,
+    11
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 30.08,
+   "labelsGap": 25.07,
+   "fieldLabels": [
+    "q11..20"
+   ]
+  },
+  "Q21": {
+   "origin": [
+    474,
+    436
+   ],
+   "bubbleDimensions": [
+    11,
+    11
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 34.33,
+   "labelsGap": 25.11,
+   "fieldLabels": [
+    "q21..30"
+   ]
+  }
+ },
+ "emptyValue": "",
+ "customLabels": {
+  "StudentID": [
+   "id1..7"
+  ]
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "pageDimensions": [
+  1652,
+  2338
+ ],
+ "bubbleDimensions": [
+  20,
+  20
+ ],
+ "preProcessors": [],
+ "fieldBlocks": {
+  "StudentID": {
+   "origin": [
+    153,
+    349
+   ],
+   "bubbleDimensions": [
+    20,
+    20
+   ],
+   "direction": "vertical",
+   "bubbleValues": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "bubblesGap": 43.0,
+   "labelsGap": 51.33,
+   "fieldLabels": [
+    "id1..7"
+   ]
+  },
+  "Q1": {
+   "origin": [
+    205,
+    874
+   ],
+   "bubbleDimensions": [
+    24,
+    24
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 73.0,
+   "labelsGap": 53.44,
+   "fieldLabels": [
+    "q1..10"
+   ]
+  },
+  "Q11": {
+   "origin": [
+    586,
+    874
+   ],
+   "bubbleDimensions": [
+    24,
+    24
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 64.0,
+   "labelsGap": 53.44,
+   "fieldLabels": [
+    "q11..20"
+   ]
+  },
+  "Q21": {
+   "origin": [
+    949,
+    874
+   ],
+   "bubbleDimensions": [
+    24,
+    24
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 73.0,
+   "labelsGap": 53.44,
+   "fieldLabels": [
+    "q21..30"
+   ]
+  },
+  "Q31": {
+   "origin": [
+    1331,
+    874
+   ],
+   "bubbleDimensions": [
+    22,
+    24
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "bubblesGap": 64.67,
+   "labelsGap": 53.44,
+   "fieldLabels": [
+    "q31..40"
+   ]
+  },
+  "Q41": {
+   "origin": [
+    160,
+    1549
+   ],
+   "bubbleDimensions": [
+    24,
+    24
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "bubblesGap": 56.45,
+   "labelsGap": 59.56,
+   "fieldLabels": [
+    "q41..50"
+   ]
+  },
+  "Q51": {
+   "origin": [
+    909,
+    1549
+   ],
+   "bubbleDimensions": [
+    24,
+    24
+   ],
+   "direction": "horizontal",
+   "bubbleValues": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "bubblesGap": 56.27,
+   "labelsGap": 59.67,
+   "fieldLabels": [
+    "q51..60"
+   ]
+  }
+ },
+ "emptyValue": "",
+ "customLabels": {
+  "StudentID": [
+   "id1..7"
+  ]
+ }
+}

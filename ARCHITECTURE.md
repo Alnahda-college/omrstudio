@@ -88,6 +88,19 @@ can never carry exam or student data. `.gitignore` additionally drops the PyInst
 (`build*`, `dist*`), `__pycache__`, the generated `assets\omrstudio.ico` and any `*.db`, so a clone holds
 only source, tests, docs, the app icon source and `vendor/omrchecker`.
 
+**`seed/` — the only data that is committed.** `tools/seed.py export` snapshots (read-only, via a SQLite
+`mode=ro` connection, so a running app is not disturbed) the non-designed rows of the `layouts` table plus
+each layout's folder (`template.json`, `info.json`, `config.json`, `form.png`, `reference.png`,
+`preview.png`) into `seed/layouts.json` + `seed/layouts/layout_<id>/`, and the portable subset of
+`%APPDATA%\OMR Studio\settings.json` into `seed/settings.json`. Excluded by design: exams, sheets,
+changes, activity, classes and students (personal data), and the machine-bound settings
+(`scanner_id`, `window_geometry`, `recent_exam`, `data_dir`, `watch_folder*`, `report_logo`, `user_name`).
+`tools/seed.py import` is additive and idempotent: it creates the six built-in sheets first when the
+database is new (so the layout ids match the source machine; this needs a `QGuiApplication` because the
+sheets are drawn with QPainter), then adds each layout whose name is not yet present, logging
+`layout_imported` to the activity log. Settings are only written when none exist (or with `--settings`,
+which backs the old file up and keeps that PC's machine-bound values).
+
 ## Design decisions
 - **Built on OMRChecker, not a fork of its CLI.** OMR Studio reuses the template format, pre-processors
   and thresholding, and adds what a GUI product needs: per-bubble data, confidence and exception review.

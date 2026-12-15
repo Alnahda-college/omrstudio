@@ -240,6 +240,27 @@ Only the source is tracked. The build and install folders (`build*`, `dist*`), `
 `assets\omrstudio.ico` and any `*.db` are ignored, so **no exam or student data is ever committed** — your
 data lives outside the project, in `Documents\OMR Studio` (see [Where your data lives](#where-your-data-lives)).
 
+#### Moving to another computer (answer sheets + settings, no exams)
+The [`seed/`](seed) folder carries the things you set up once, so a second PC starts out the same:
+your **custom answer-sheet layouts** (template, form image, reading boxes) and your **preferences**
+(reading, flags, grading defaults, colours, scan options). It never contains exams, scanned sheets, results,
+exports, backups, class lists or student names, and it leaves out settings that belong to one machine
+(scanner, window position, folders, last-open exam, your name).
+```bat
+git clone https://github.com/Alnahda-college/omrstudio.git OMRStudio
+cd OMRStudio
+python -m pip install -r requirements.txt
+python tools\seed.py import --dry-run     (shows what would be added, changes nothing)
+python tools\seed.py import               (close OMR Studio first)
+```
+`import` only **adds**: layouts that already exist (same name) are skipped, and a settings file that already
+exists is kept (add `--settings` to replace it; the old one is saved as `settings.before-seed.json` and the
+scanner/folder values of that PC are kept). On a new PC the six built-in sheets are created first, so the
+layouts get the same numbers as on the laptop. After that, pick the **scanner** in Settings.
+
+To refresh `seed/` after you change a layout or a setting on the laptop, run `python tools\seed.py export`,
+then commit and push.
+
 ### Option A — run from source
 ```bat
 cd OMRStudio

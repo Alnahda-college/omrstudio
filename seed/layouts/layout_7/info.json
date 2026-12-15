@@ -1,0 +1,106 @@
+{
+ "kind": "custom",
+ "aligner": "features",
+ "page_px": [
+  1148,
+  1624
+ ],
+ "questions": [
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5",
+  "q6",
+  "q7",
+  "q8",
+  "q9",
+  "q10",
+  "q11",
+  "q12",
+  "q13",
+  "q14",
+  "q15",
+  "q16",
+  "q17",
+  "q18",
+  "q19",
+  "q20",
+  "q21",
+  "q22",
+  "q23",
+  "q24",
+  "q25",
+  "q26",
+  "q27",
+  "q28",
+  "q29",
+  "q30"
+ ],
+ "choice_values": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "choice_labels": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "id_field": "StudentID",
+ "id_digits": 10,
+ "version_field": null,
+ "version_values": [],
+ "bubble_inset": 0.12,
+ "page_check": true,
+ "editor_blocks": [
+  {
+   "kind": "questions",
+   "x": 155.26614987080103,
+   "y": 593.7881136950904,
+   "w": 182.54263565891472,
+   "h": 358.79069767441865,
+   "first": 1,
+   "rows": 10,
+   "cols": 4,
+   "rtl": false
+  },
+  {
+   "kind": "questions",
+   "x": 409.1472868217054,
+   "y": 602.1808785529715,
+   "w": 153.1679586563307,
+   "h": 344.1033591731266,
+   "first": 11,
+   "rows": 10,
+   "cols": 4,
+   "rtl": false
+  },
+  {
+   "kind": "questions",
+   "x": 136.38242894056847,
+   "y": 1034.40826873385,
+   "w": 430.12919896640824,
+   "h": 394.45994832041356,
+   "first": 21,
+   "rows": 10,
+   "cols": 4,
+   "rtl": false
+  },
+  {
+   "kind": "id",
+   "x": 119.59689922480618,
+   "y": 226.60465116279067,
+   "w": 335.7105943152455,
+   "h": 287.45219638242895,
+   "first": 1,
+   "rows": 10,
+   "cols": 10,
+   "rtl": false
+  }
+ ],
+ "editor_aligner": "features",
+ "version_labels": []
+}
